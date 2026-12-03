@@ -26,3 +26,11 @@ router.get('/about', (req, res) => {
         page: 'about'
     });
 });
+
+// Customer Comments page
+router.get('/comments', (req, res) => {
+    res.render('comments', {
+        title: 'Customer Comments',
+        page: 'comments'
+    });
+});
