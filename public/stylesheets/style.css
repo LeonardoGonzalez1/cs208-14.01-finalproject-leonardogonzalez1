@@ -355,3 +355,33 @@ a:focus-visible {
         padding: 12px;
     }
 }
+
+/* About Us Page */
+.about-page {
+    padding: 60px 0;
+}
+
+.about-page h1 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.about-intro,
+.about-mission {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.about-page h2 {
+    color: var(--dark-green);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.about-page p {
+    font-size: 15px;
+    line-height: 1.8;
+}
