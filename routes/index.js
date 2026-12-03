@@ -18,3 +18,11 @@ router.get('/menu', (req, res) => {
 });
 
 module.exports = router;
+
+// About Us page
+router.get('/about', (req, res) => {
+    res.render('about', {
+        title: 'About Us',
+        page: 'about'
+    });
+});
