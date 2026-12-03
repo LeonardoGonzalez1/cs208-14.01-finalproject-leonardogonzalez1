@@ -9,4 +9,12 @@ router.get('/', (req, res) => {
     });
 });
 
+// Menu page
+router.get('/menu', (req, res) => {
+    res.render('menu', {
+        title: 'Menu',
+        page: 'menu'
+    });
+});
+
 module.exports = router;
