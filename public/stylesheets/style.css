@@ -76,14 +76,6 @@ nav a:hover {
     color: var(--saffron);
 }
 
-.order-link {
-    background-color: var(--saffron);
-    color: var(--dark-green);
-    padding: 8px 15px;
-    border-radius: 3px;
-    font-weight: 600;
-}
-
 /* Homepage */
 .homepage {
     text-align: center;
