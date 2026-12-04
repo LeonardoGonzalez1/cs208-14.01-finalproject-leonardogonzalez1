@@ -542,3 +542,24 @@ a:focus-visible {
     font-size: 12px;
     margin-top: 10px;
 }
+
+.pagination-link {
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.pagination-link:hover {
+    background-color: #254936;
+}
+
+.pagination-link.disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.pagination-status {
+    font-size: 13px;
+}
