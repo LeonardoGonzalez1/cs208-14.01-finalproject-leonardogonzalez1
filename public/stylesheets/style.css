@@ -385,3 +385,107 @@ a:focus-visible {
     font-size: 15px;
     line-height: 1.8;
 }
+
+/* Customer Comments Page */
+.comments-page {
+    padding: 60px 0 70px;
+}
+
+.comments-page h1 {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.comments-intro {
+    text-align: center;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+.comment-form-section {
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.comment-form-section h2 {
+    color: var(--dark-green);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--saffron);
+    border-color: var(--dark-green);
+}
+
+.comment-form-section button {
+    background-color: var(--dark-green);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 12px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.comment-form-section button:hover {
+    background-color: #254936;
+}
+
+.comment-form-section button:focus-visible {
+    outline: 3px solid var(--saffron);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .comments-page {
+        padding: 35px 0 50px;
+    }
+
+    .comments-page h1 {
+        font-size: 29px;
+    }
+
+    .comment-form-section {
+        padding: 20px;
+    }
+
+    .comment-form-section h2 {
+        font-size: 21px;
+    }
+}
