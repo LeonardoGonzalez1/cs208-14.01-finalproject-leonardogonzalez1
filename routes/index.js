@@ -122,3 +122,26 @@ router.post('/comments', (req, res) => {
             comment
         });
     }
+
+     // Parameterized query protects against SQL injection
+    const sql = `
+        INSERT INTO comments (name, comment)
+        VALUES (?, ?)
+    `;
+
+    req.db.query(sql, [name, comment], (err) => {
+        if (err) {
+            console.error('Error saving comment:', err);
+
+            return showComments(req, res, {
+                status: 503,
+                errorMessage: 'We could not submit your comment right now. Please try again later.',
+                name,
+                comment
+            });
+        }
+
+        // Redirect after successful submission
+        res.redirect('/comments');
+    });
+});
