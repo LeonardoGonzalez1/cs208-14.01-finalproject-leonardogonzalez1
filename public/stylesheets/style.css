@@ -472,6 +472,11 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
+.comment-form-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 @media (max-width: 600px) {
     .comments-page {
         padding: 35px 0 50px;

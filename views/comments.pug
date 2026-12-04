@@ -34,7 +34,7 @@ block content
               required
             )= comment
 
-          button(type="submit") Submit Comment
+          button#submit-comment(type="submit") Submit Comment
 
       section.comments-list
         h2 What Our Customers Say
@@ -48,3 +48,12 @@ block content
               p.comment-text= entry.comment
               p.comment-date
                 time(datetime=entry.created_at.toISOString())= entry.created_at.toLocaleString()
+
+  script.
+    const commentForm = document.querySelector('form[action="/comments"]');
+    const submitButton = document.querySelector('#submit-comment');
+
+    commentForm.addEventListener('submit', () => {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting...';
+    });
