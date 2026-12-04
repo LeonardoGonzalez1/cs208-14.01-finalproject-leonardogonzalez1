@@ -79,3 +79,46 @@ function showComments(req, res, options = {}) {
         });
     });
 }
+
+// Display the comments page
+router.get('/comments', (req, res) => {
+    showComments(req, res);
+});
+
+// Get and save a customer comment
+router.post('/comments', (req, res) => {
+    const name = typeof req.body.name === 'string'
+        ? req.body.name.trim()
+        : '';
+
+    const comment = typeof req.body.comment === 'string'
+        ? req.body.comment.trim()
+        : '';
+
+    // Server-side validation
+    if (!name || !comment) {
+        return showComments(req, res, {
+            status: 400,
+            errorMessage: 'Please enter both your name and a comment.',
+            name,
+            comment
+        });
+    }
+
+    if (name.length > MAX_NAME_LENGTH) {
+        return showComments(req, res, {
+            status: 400,
+            errorMessage: 'Your name must be 50 characters or fewer.',
+            name,
+            comment
+        });
+    }
+
+    if (comment.length > MAX_COMMENT_LENGTH) {
+        return showComments(req, res, {
+            status: 400,
+            errorMessage: 'Your comment must be 1,000 characters or fewer.',
+            name,
+            comment
+        });
+    }
