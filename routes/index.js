@@ -17,21 +17,11 @@ router.get('/menu', (req, res) => {
     });
 });
 
-module.exports = router;
-
 // About Us page
 router.get('/about', (req, res) => {
     res.render('about', {
         title: 'About Us',
         page: 'about'
-    });
-});
-
-// Customer Comments page
-router.get('/comments', (req, res) => {
-    res.render('comments', {
-        title: 'Customer Comments',
-        page: 'comments'
     });
 });
 
@@ -72,7 +62,7 @@ function showComments(req, res, options = {}) {
         res.status(status).render('comments', {
             title: 'Customer Comments',
             page: 'comments',
-            comments: results,
+            comments: results || [],
             errorMessage,
             name,
             comment
@@ -123,7 +113,7 @@ router.post('/comments', (req, res) => {
         });
     }
 
-     // Parameterized query protects against SQL injection
+    // Parameterized query protects against SQL injection
     const sql = `
         INSERT INTO comments (name, comment)
         VALUES (?, ?)
@@ -145,3 +135,5 @@ router.post('/comments', (req, res) => {
         res.redirect('/comments');
     });
 });
+
+module.exports = router;

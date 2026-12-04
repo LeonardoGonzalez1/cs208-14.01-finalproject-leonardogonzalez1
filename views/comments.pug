@@ -39,7 +39,7 @@ block content
       section.comments-list
         h2 What Our Customers Say
 
-        if comments.length === 0
+        if !comments || comments.length === 0
           p No comments yet. Be the first to leave one!
         else
           each entry in comments
