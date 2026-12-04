@@ -489,3 +489,51 @@ a:focus-visible {
         font-size: 21px;
     }
 }
+
+/* Comment Messages */
+.error-message {
+    background-color: #fce8e6;
+    color: #a12622;
+    border: 1px solid #e5b5b2;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.comments-list {
+    max-width: 650px;
+    margin: 45px auto 0;
+}
+
+.comments-list h2 {
+    color: var(--dark-green);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.customer-comment {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    border-left: 4px solid var(--saffron);
+    border-radius: 4px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.customer-comment h3 {
+    color: var(--dark-green);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.comment-text {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.comment-date {
+    color: #666;
+    font-size: 12px;
+    margin-top: 10px;
+}
