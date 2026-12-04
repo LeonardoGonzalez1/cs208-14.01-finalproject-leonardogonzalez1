@@ -48,6 +48,20 @@ block content
               p.comment-text= entry.comment
               p.comment-date
                 time(datetime=entry.created_at.toISOString())= entry.created_at.toLocaleString()
+                 if totalPages > 1
+
+        nav.pagination(aria-label="Comments pages")
+          if hasPreviousPage
+            a.pagination-link(href='/comments?page=' + (currentPage - 1)) Previous
+          else
+            span.pagination-link.disabled(aria-disabled="true") Previous
+
+          span.pagination-status Page #{currentPage} of #{totalPages}
+
+          if hasNextPage
+            a.pagination-link(href='/comments?page=' + (currentPage + 1)) Next
+          else
+            span.pagination-link.disabled(aria-disabled="true") Next
 
   script.
     const commentForm = document.querySelector('form[action="/comments"]');

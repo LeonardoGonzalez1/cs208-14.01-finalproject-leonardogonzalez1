@@ -25,9 +25,10 @@ router.get('/about', (req, res) => {
     });
 });
 
-// Limits for comment submissions
+// Limits for comment and pagination
 const MAX_NAME_LENGTH = 50;
 const MAX_COMMENT_LENGTH = 1000;
+const COMMENTS_PER_PAGE = 10;
 
 // Retrieve comments and render the comments page
 function showComments(req, res, options = {}) {
@@ -38,16 +39,19 @@ function showComments(req, res, options = {}) {
         comment = ''
     } = options;
 
-    const sql = `
-        SELECT id, name, comment, created_at
-        FROM comments
-        ORDER BY created_at DESC
-        LIMIT 10
-    `;
+    // Determine which page the visitor wants to see
+    const requestedPage = Number(req.query.page);
 
-    req.db.query(sql, (err, results) => {
-        if (err) {
-            console.error('Error retrieving comments:', err);
+    const page = Number.isSafeInteger(requestedPage) && requestedPage > 0
+        ? requestedPage
+        : 1;
+
+    // Count the total number of comments
+    const countSql = 'SELECT COUNT(*) AS total FROM comments';
+
+    req.db.query(countSql, (countError, countResults) => {
+        if (countError) {
+            console.error('Error counting comments:', countError);
 
             return res.status(503).render('comments', {
                 title: 'Customer Comments',
@@ -55,17 +59,64 @@ function showComments(req, res, options = {}) {
                 comments: [],
                 errorMessage: 'Comments are temporarily unavailable. Please try again later.',
                 name,
-                comment
+                comment,
+                currentPage: 1,
+                totalPages: 1,
+                hasPreviousPage: false,
+                hasNextPage: false
             });
         }
 
-        res.status(status).render('comments', {
-            title: 'Customer Comments',
-            page: 'comments',
-            comments: results || [],
-            errorMessage,
-            name,
-            comment
+        const totalComments = Number(countResults[0].total);
+        const totalPages = Math.max(
+            1,
+            Math.ceil(totalComments / COMMENTS_PER_PAGE)
+        );
+
+        // Keep the requested page within the available pages
+        const currentPage = Math.min(page, totalPages);
+
+        // Calculate how many comments to skip
+        const offset = (currentPage - 1) * COMMENTS_PER_PAGE;
+
+        // Retrieve only the comments needed for this page
+        const sql = `
+            SELECT id, name, comment, created_at
+            FROM comments
+            ORDER BY created_at DESC, id DESC
+            LIMIT ? OFFSET ?
+        `;
+
+        req.db.query(sql, [COMMENTS_PER_PAGE, offset], (err, results) => {
+            if (err) {
+                console.error('Error retrieving comments:', err);
+
+                return res.status(503).render('comments', {
+                    title: 'Customer Comments',
+                    page: 'comments',
+                    comments: [],
+                    errorMessage: 'Comments are temporarily unavailable. Please try again later.',
+                    name,
+                    comment,
+                    currentPage: 1,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false
+                });
+            }
+
+            res.status(status).render('comments', {
+                title: 'Customer Comments',
+                page: 'comments',
+                comments: results || [],
+                errorMessage,
+                name,
+                comment,
+                currentPage,
+                totalPages,
+                hasPreviousPage: currentPage > 1,
+                hasNextPage: currentPage < totalPages
+            });
         });
     });
 }
